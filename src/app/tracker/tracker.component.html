@@ -1,0 +1,39 @@
+<div class="tracker-card">
+  <section class="tracker-header">
+    <h2>Track your class deadlines</h2>
+    <p>Organize coursework, deadlines, and completion status in a clean, minimal view.</p>
+  </section>
+
+  <div class="tracker-form">
+    <input [(ngModel)]="newCourse" placeholder="Course name" />
+    <input type="date" [(ngModel)]="newDeadline" />
+    <button type="button" (click)="addTask()">Add class</button>
+  </div>
+
+  <div class="filter-group">
+    <button class="filter-button" [class.active]="currentFilter === 'all'" (click)="setFilter('all')">All</button>
+    <button class="filter-button" [class.active]="currentFilter === 'pending'" (click)="setFilter('pending')">Pending</button>
+    <button class="filter-button" [class.active]="currentFilter === 'completed'" (click)="setFilter('completed')">Completed</button>
+  </div>
+
+
+  <div class="task-list">
+    <div class="task-card" [class.completed]="task.completed" *ngFor="let task of filteredTasks">
+      <div class="task-info">
+        <div class="status-row">
+          <h3>{{ task.course }}</h3>
+          <span class="status-chip" [ngClass]="task.completed ? 'completed-chip' : 'pending-chip'">
+            {{ task.completed ? 'Completed' : 'Pending' }}
+          </span>
+        </div>
+        <p>Due on {{ task.deadline }}</p>
+      </div>
+      <div class="task-actions">
+        <button class="toggle-button" (click)="toggleDone(task)">
+          {{ task.completed ? 'Undo' : 'Done' }}
+        </button>
+        <button class="delete-button" (click)="deleteTask(task.id)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
